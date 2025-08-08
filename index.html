@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bromoar Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root {
+      --gold: #C59100;
+      --bg-color: #000;
+      --text-color: #fff;
+      --light-bg: #111;
+      --card-bg: #111;
+      --text-muted: #ccc;
+    }
+
+    body.light-mode {
+      --bg-color: #fff;
+      --text-color: #111;
+      --light-bg: #f5f5f5;
+      --card-bg: #eee;
+      --text-muted: #444;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background-color: var(--light-bg);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav h1 {
+      color: var(--gold);
+      font-size: 1.8rem;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 700;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: var(--gold);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    #theme-toggle {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .lang-switch {
+      position: relative;
+    }
+
+    #lang-btn {
+      background-color: var(--gold);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      color: var(--bg-color);
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.3s;
+    }
+
+    .lang-menu {
+      position: absolute;
+      top: 120%;
+      right: 0;
+      background-color: var(--light-bg);
+      list-style: none;
+      padding: 10px 0;
+      margin: 0;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 1000;
+      width: 80px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .lang-menu li {
+      padding: 8px 12px;
+      cursor: pointer;
+      color: var(--text-color);
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .lang-menu li:hover {
+      background-color: var(--gold);
+      color: var(--bg-color);
+      transform: scale(1.05);
+    }
+
+    .lang-switch.active .lang-menu {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 80px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 100px 60px;
+      background-color: var(--bg-color);
+      min-height: auto;
+      flex-wrap: wrap;
+    }
+
+    .header-text {
+      max-width: 600px;
+      animation: fadeInSlide 1.5s ease forwards;
+    }
+
+    @keyframes fadeInSlide {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header-text h2 {
+      font-size: 3.5rem;
+      color: var(--text-color);
+      margin-bottom: 20px;
+    }
+
+    .header-text p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .header-text a {
+      background: var(--gold);
+      padding: 10px 25px;
+      color: var(--bg-color);
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    .header-text a:hover {
+      background: #e0b300;
+    }
+
+    .header-img img {
+  width: 350px;
+  border-radius: 10px;
+  object-fit: cover;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+    h2.section-title {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    p {
+      color: var(--text-muted);
+    }
+
+    .about p {
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.4s ease, background 0.4s ease, color 0.4s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      background: var(--gold);
+      color: var(--bg-color);
+    }
+
+    .service-card:hover h3,
+    .service-card:hover p {
+      color: var(--bg-color);
+    }
+
+    .service-card h3 {
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.95rem;
+    }
+
+    .service-detail {
+      display: none;
+      padding: 60px;
+      animation: fadeInSlide 0.5s ease forwards;
+    }
+
+    .service-detail.active {
+      display: block;
+    }
+
+    .back-btn {
+      background: var(--gold);
+      color: var(--bg-color);
+      border: none;
+      padding: 10px 20px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .contact-text {
+      text-align: center;
+      font-size: 1.1rem;
+      margin-top: 10px;
+    }
+
+    .contact-icons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .contact-icon {
+      color: var(--gold);
+      font-size: 2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .contact-icon:hover {
+      transform: scale(1.2);
+    }
+
+    footer {
+      text-align: center;
+      background: var(--light-bg);
+      padding: 20px;
+      color: var(--text-color);
+      font-size: 0.9rem;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInSlide 1.5s ease forwards;
+      animation-delay: 0.5s;
+    }
+    .fade-img {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.fade-img.show {
+  opacity: 1;
+}
+.logo-img {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+  transition: opacity 0.5s ease;
+  opacity: 0;
+}
+
+.logo-img.show {
+  opacity: 1;
+}
+.brand-animated {
+  position: relative;
+  width: 160px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.brand-part {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  animation: fadeToggle 4s infinite ease-in-out;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--gold);
+}
+
+.brand-part.logo {
+  animation-delay: 2s;
+}
+
+.brand-part.logo img {
+  height: 32px;
+  width: auto;
+}
+
+/* Animation Keyframes */
+@keyframes fadeToggle {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.projects-section {
+  padding: 60px 20px;
+  background-color: var(--bg-color);
+  text-align: center;
+}
+
+.behance-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.project-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover img {
+  transform: scale(1.05);
+}
+
+.project-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 20px;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-info {
+  transform: translateY(0);
+}
+
+.project-info h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.project-info p {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+
+@media (max-width: 768px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  nav {
+    flex-direction: column;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 15px 20px;
+    gap: 10px;
+  }
+
+  #brand {
+  justify-content: center;
+  width: 100%;
+}
+
+.brand-animated {
+  justify-content: center;
+}
+
+
+  nav ul {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  nav ul li {
+    width: auto;
+  }
+
+  .nav-right {
+    display: flex;
+    margin-top: 10px;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+  }
+
+  header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;         /* أزلنا padding-top */
+  margin: 0 !important;
+  min-height: auto !important;
+  height: auto !important;
+}
+
+  .header-text h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 1.6rem;
+}
+
+  .header-text p {
+  margin: 10px 0 0 0;
+  font-size: 1rem;
+}
+
+.header-text a {
+  margin-top: 15px;
+  display: inline-block;
+}
+
+.header-text {
+  margin: 0;
+  padding: 0;
+}
+
+  .header-img {
+  order: -1;
+  margin: 0;
+  padding: 0;
+}
+
+  .header-img img {
+    width: 80%;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  section {
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .about p {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .service-card h3,
+  .service-card p {
+    text-align: center;
+  }
+
+  .behance-gallery {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .project-info {
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .brand-animated {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .lang-switch .lang-menu {
+    left: 0;
+    right: auto;
+  }
+
+  .contact-icons {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .project-overlay .overlay-content {
+    padding: 30px 20px;
+  }
+
+  .project-overlay h2 {
+    font-size: 1.6rem;
+  }
+
+  .tools-list span {
+    font-size: 0.85rem;
+  }
+
+  .close-btn {
+    font-size: 1.2rem;
+    padding: 5px 10px;
+  }
+
+  .project-card img {
+    height: auto;
+    width: 100%;
+  }
+
+  .project-info h3 {
+    font-size: 1rem;
+  }
+
+  .project-info p {
+    font-size: 0.85rem;
+  }
+}
+
+.profile-photo {
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: -30px; /* تقريبه من الهيدر */
+}
+
+.profile-photo img {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease;
+}
+
+.profile-photo img:hover {
+  transform: scale(1.05);
+}
+
+
+  </style>
+</head>
+<body>
+  <nav>
+  <h1 id="brand" class="brand-animated">
+  <span class="brand-part text">Bromoar</span>
+  <span class="brand-part logo">
+    <img id="logo-img" src="images/logo-dark.png" alt="Bromoar Logo" />
+  </span>
+</h1>
+    <ul>
+      <li><a href="#home" class="active" data-key="navHome">Home</a></li>
+      <li><a href="#about" data-key="navAbout">About</a></li>
+      <li><a href="#services" data-key="navServices">Services</a></li>
+      <li><a href="#projects" data-key="navProjects">My Projects</a></li>
+      <li><a href="#contact" data-key="navContact">Contact</a></li> 
+    </ul>
+    <div class="nav-right">
+      <button id="theme-toggle">☀️</button>
+      <div class="lang-switch">
+        <button id="lang-btn">EN</button>
+        <ul class="lang-menu">
+          <li onclick="setLanguage('en')">EN</li>
+          <li onclick="setLanguage('ar')">AR</li>
+          <li onclick="setLanguage('fr')">FR</li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home">
+    <div class="header-text">
+      <h2 data-key="homeTitle">Freelance Graphic Designer</h2>
+      <p data-key="homeSubtitle">Creative visuals. Impactful designs. Social-ready content.</p>
+      <a href="#about" data-key="homeBtn">My Journey</a>
+    </div>
+    <div class="header-img fade-in">
+      <img id="header-img" class="fade-img show" src="images/header-dark.png" alt="Lokman Khattara">
+    </div>
+  </header>
+
+  <section id="about">
+    <h2 class="section-title" data-key="aboutTitle">About Me</h2>
+    <p data-key="aboutText">
+      Hello! I'm Lokman Khattara, a passionate Algerian graphic designer and the creative mind behind Bromoar Production. I specialize in crafting impactful visual content that speaks directly to the audience. With a strong focus on advertising, I bring ideas to life through professionally designed menus, social media visuals, and print-ready artworks.
+    </p>
+  </section>
+
+  <section id="services">
+    <h2 class="section-title" data-key="servicesTitle">My Services</h2>
+    <div class="services-grid">
+      <div class="service-card" onclick="showServiceDetail('Advertising Design', translations[currentLang].serviceAdvertisingDesc)">
+        <h3 data-key="serviceAdvertisingTitle">Advertising Design</h3>
+        <p data-key="serviceAdvertisingDesc">Promotional materials to elevate your brand and attract customers.</p>
+      </div>
+      <div class="service-card" onclick="showServiceDetail('Menu Design', translations[currentLang].serviceMenuDesc)">
+        <h3 data-key="serviceMenuTitle">Menu Design</h3>
+        <p data-key="serviceMenuDesc">Elegant and print-ready menus for restaurants and cafés.</p>
+      </div>
+      <div class="service-card" onclick="showServiceDetail('Social Media Content', translations[currentLang].serviceSocialDesc)">
+        <h3 data-key="serviceSocialTitle">Social Media Content</h3>
+        <p data-key="serviceSocialDesc">Creative posts to increase your online presence.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="service-detail" class="service-detail">
+    <button class="back-btn" onclick="hideServiceDetail()">← <span data-key="back">Back</span></button>
+    <h2 id="detail-title" class="section-title"></h2>
+    <p id="detail-description"></p>
+  </section>
+
+
+  <section id="projects" class="projects-section">
+  <h2 class="section-title" data-key="projectsTitle">My Projects</h2>
+
+  <div class="behance-gallery">
+    <div class="project-card">
+      <img src="photoshop/BMW.jpg" alt="Project 1">
+      <div class="project-info">
+        <h3>BMW Ads</h3>
+        <p data-key="Modern design for BMW">وصف المشروع الأول</p>
+      </div>
+    </div>
+    
+
+    <div class="project-card">
+      <img src="photoshop/Burger.jpg" alt="Project 2">
+      <div class="project-info">
+        <h3>Burger Ads</h3>
+        <p data-key="Design for delicious Burger">وصف المشروع الثاني</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="photoshop/Chips ADS.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>Chips Ads</h3>
+        <p data-key="Modern design for Chips brand">وصف المشروع الثالث</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="photoshop/coffee & love.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>Coffee Ads</h3>
+        <p data-key="A design that blends love and coffee">وصف المشروع الرابع</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="photoshop/3id Mubarak.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>Eid greeting card</h3>
+        <p data-key="">وصف المشروع الرابع</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="photoshop/air jordan.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>Air Jordan Shoes Ads</h3>
+        <p data-key="">وصف المشروع الرابع</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="photoshop/coffee.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>Coffee Ads</h3>
+        <p data-key="">وصف المشروع الرابع</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="photoshop/KFC.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>Fried chicken Ads</h3>
+        <p data-key="">وصف المشروع الرابع</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="photoshop/milk shake.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>Choclate milk shake Ads</h3>
+        <p data-key="">وصف المشروع الرابع</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="photoshop/opening restaurant.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>restaurant opening</h3>
+        <p data-key="">وصف المشروع الرابع</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="photoshop/Parfum ADS 2.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>Parfum Ads</h3>
+        <p data-key="">وصف المشروع الرابع</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="photoshop/Peaky Blinders.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>Poster film</h3>
+        <p data-key="">وصف المشروع الرابع</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="photoshop/Pizza.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>Pizza Ads</h3>
+        <p data-key="">وصف المشروع الرابع</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="photoshop/RAMADAN.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>Ramadan greeting card</h3>
+        <p data-key="">وصف المشروع الرابع</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="photoshop/RAPTOR.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>RAPTOR Ads</h3>
+        <p data-key="">وصف المشروع الرابع</p>
+      </div>
+    </div>
+
+     <div class="project-card">
+      <img src="photoshop/Shoes ADS.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>Shoes Ads</h3>
+        <p data-key="">وصف المشروع الرابع</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="photoshop/Smart watch.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>Smart watch Ads</h3>
+        <p data-key="">وصف المشروع الرابع</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="photoshop/Izem.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>Izem Energy Drink Ads</h3>
+        <p data-key="">وصف المشروع الرابع</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="photoshop/Shawarma.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>Shawarma restaurant opening</h3>
+        <p data-key="">وصف المشروع الرابع</p>
+      </div>
+    </div>
+    
+    <div class="project-card">
+      <img src="photoshop/Mordjene.jpg" alt="Project 3">
+      <div class="project-info">
+        <h3>Tartini Choclate Ads</h3>
+        <p data-key="">وصف المشروع الرابع</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section id="contact">
+    <h2 class="section-title" data-key="contactTitle">Contact Me</h2>
+    <p class="contact-text" data-key="contactText">You can reach me through the following channels:</p>
+    <div class="contact-icons">
+      <a href="mailto:bromoarproduction365@gmail.com" class="contact-icon"><i class="fas fa-envelope"></i></a>
+      <a href="https://www.instagram.com/bromoar_production/" target="_blank" class="contact-icon"><i class="fab fa-instagram"></i></a>
+      <a href="https://web.facebook.com/loktitih.king?locale=ar_AR" target="_blank" class="contact-icon"><i class="fab fa-facebook"></i></a>
+      <a href="https://wa.me/213775239049" target="_blank" class="contact-icon"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://t.me/+213775239049" target="_blank" class="contact-icon"><i class="fab fa-telegram"></i></a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Bromoar Production | <span data-key="rights">All Rights Reserved</span></p>
+  </footer>
+  <script>
+    function openPopup(imageSrc, description) {
+  document.getElementById('popup-img').src = imageSrc;
+  document.getElementById('popup-description').textContent = description;
+  document.getElementById('project-popup').classList.remove('hidden');
+}
+
+function closePopup() {
+  document.getElementById('project-popup').classList.add('hidden');
+}
+
+    const logoImg = document.getElementById('logo-img');
+
+function updateLogoImage() {
+  const isLight = body.classList.contains('light-mode');
+  logoImg.classList.remove('show'); // إخفِ الشعار
+  void logoImg.offsetWidth; // Force reflow لتفعيل الأنيميشن من جديد
+  logoImg.src = isLight ? 'images/logo-white.png' : 'images/logo-dark.png';
+  setTimeout(() => {
+    logoImg.classList.add('show'); // أظهر الشعار مجددًا بعد التغيير
+  }, 10);
+}
+
+    const body = document.body;
+    const toggleBtn = document.getElementById('theme-toggle');
+    const headerImg = document.getElementById('header-img');
+    const langBtn = document.getElementById("lang-btn");
+    const langSwitch = document.querySelector(".lang-switch");
+
+    // =================== Theme Switching ===================
+   function updateHeaderImage() {
+  const isLight = body.classList.contains('light-mode');
+  const newSrc = isLight ? 'images/header-white.png' : 'images/header-dark.png';
+
+  // تطبيق تلاشي تدريجي
+  headerImg.style.opacity = 0;
+
+  // ننتظر قليلاً حتى يتم إخفاء الصورة، ثم نغيّر المصدر
+  setTimeout(() => {
+    headerImg.src = newSrc;
+  }, 300); // نصف ثانية أو أقل
+
+  // عندما تكتمل تحميل الصورة، نُظهرها بتأثير fade-in
+  headerImg.onload = () => {
+    headerImg.style.opacity = 1;
+  };
+}
+
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      body.classList.add('light-mode');
+      toggleBtn.textContent = '🌙';
+    } else {
+      toggleBtn.textContent = '☀️';
+    }
+    updateHeaderImage();
+    updateLogoImage();
+
+    toggleBtn.addEventListener('click', () => {
+      body.classList.toggle('light-mode');
+      const isLight = body.classList.contains('light-mode');
+      toggleBtn.textContent = isLight ? '🌙' : '☀️';
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      updateHeaderImage();
+      updateLogoImage();
+    });
+
+    // =================== Language Switching ===================
+    langBtn.addEventListener("click", () => {
+      langSwitch.classList.toggle("active");
+    });
+
+    const translations = {
+      en: {
+        navHome: "Home",
+        navAbout: "About",
+        navServices: "Services",
+        navContact: "Contact",
+        homeTitle: "Freelance Graphic Designer",
+        homeSubtitle: "Creative visuals. Impactful designs. Social-ready content.",
+        homeBtn: "My Journey",
+        aboutTitle: "About Me",
+        aboutText: "Hello! I'm Lokman Khattara, a passionate Algerian graphic designer and the creative mind behind Bromoar Production. I specialize in crafting impactful visual content that speaks directly to the audience. With a strong focus on advertising, I bring ideas to life through professionally designed menus, social media visuals, and print-ready artworks.",
+        servicesTitle: "My Services",
+        serviceAdvertisingTitle: "Advertising Design",
+        serviceAdvertisingDesc: "Promotional materials to elevate your brand and attract customers.",
+        serviceMenuTitle: "Menu Design",
+        serviceMenuDesc: "Elegant and print-ready menus for restaurants and cafés.",
+        serviceSocialTitle: "Social Media Content",
+        serviceSocialDesc: "Creative posts to increase your online presence.",
+        contactTitle: "Contact Me",
+        contactText: "You can reach me through the following channels:",
+        navProjects: "My Projects",
+        projectsTitle: "My Projects",
+        back: "Back",
+        rights: "All Rights Reserved"
+        
+      },
+      
+      fr: {
+        navHome: "Accueil",
+        navAbout: "À propos",
+        navServices: "Services",
+        navContact: "Contact",
+        homeTitle: "Graphiste Freelance",
+        homeSubtitle: "Visuels créatifs. Designs percutants. Contenu prêt pour les réseaux.",
+        homeBtn: "Mon parcours",
+        aboutTitle: "À propos de moi",
+        aboutText: "Bonjour ! Je suis Lokman Khattara, graphiste algérien passionné et créateur de Bromoar Production. Je suis spécialisé dans la création de contenus visuels percutants qui s'adressent directement au public. Spécialisé dans la publicité, je donne vie à mes idées grâce à des menus conçus par des professionnels, des visuels pour les réseaux sociaux et des illustrations prêtes à imprimer.",
+        servicesTitle: "Mes services",
+        serviceAdvertisingTitle: "Conception publicitaire",
+        serviceAdvertisingDesc: "Supports promotionnels pour valoriser votre marque.",
+        serviceMenuTitle: "Conception de menus",
+        serviceMenuDesc: "Menus élégants et prêts à imprimer pour restaurants et cafés.",
+        serviceSocialTitle: "Contenu réseaux sociaux",
+        serviceSocialDesc: "Posts créatifs pour augmenter votre présence en ligne.",
+        contactTitle: "Me contacter",
+        contactText: "Vous pouvez me contacter via les canaux suivants :",
+        navProjects: "Mes Projets",
+        projectsTitle: "Mes Projets",
+        back: "Retour",
+        rights: "Tous droits réservés",
+      },
+      ar: {
+        navHome: "الرئيسية",
+        navAbout: "من أنا",
+        navServices: "خدماتي",
+        navContact: "اتصال",
+        homeTitle: "مصمم جرافيك مستقل",
+        homeSubtitle: "تصاميم إبداعية. محتوى مؤثر. جاهز للنشر.",
+        homeBtn: "رحلتي",
+        aboutTitle: "من أنا",
+        aboutText: "مرحباً! أنا لقمان خطارة، مصمم جرافيك جزائري شغوف، والعقل المبدع وراء Bromoar Production. أتخصص في صياغة محتوى بصري مؤثر يخاطب الجمهور مباشرةً. مع تركيزي الكبير على الإعلانات، أجسد أفكاري من خلال قوائم مصممة باحترافية، وصور مرئية لوسائل التواصل الاجتماعي، وأعمال فنية جاهزة للطباعة.",
+        servicesTitle: "خدماتي",
+        serviceAdvertisingTitle: "تصميم إعلاني",
+        serviceAdvertisingDesc: "مواد ترويجية لتعزيز علامتك التجارية وجذب العملاء.",
+        serviceMenuTitle: "تصميم المينيو",
+        serviceMenuDesc: "قوائم أنيقة وجاهزة للطباعة للمطاعم والمقاهي.",
+        serviceSocialTitle: "محتوى التواصل الاجتماعي",
+        serviceSocialDesc: "منشورات مبتكرة لزيادة تواجدك على الإنترنت.",
+        contactTitle: "اتصل بي",
+        contactText: "يمكنك التواصل معي عبر القنوات التالية:",
+        navProjects: "أعمالي",
+        projectsTitle: "أعمالي",
+        back: "رجوع",
+        rights: "جميع الحقوق محفوظة",
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      langBtn.textContent = lang.toUpperCase();
+
+      document.querySelectorAll("[data-key]").forEach(el => {
+        const key = el.getAttribute("data-key");
+        el.textContent = translations[lang][key];
+      });
+    }
+
+    // =================== Scroll Animations ===================
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.1 });
+
+    sections.forEach(section => observer.observe(section));
+
+    // =================== Service Detail ===================
+    function showServiceDetail(title, description) {
+      document.getElementById("services").style.display = "none";
+      const detailSection = document.getElementById("service-detail");
+      document.getElementById("detail-title").textContent = title;
+      document.getElementById("detail-description").textContent = description;
+      detailSection.classList.add("active");
+    }
+
+    function hideServiceDetail() {
+      document.getElementById("service-detail").classList.remove("active");
+      document.getElementById("services").style.display = "block";
+    }
+
+    // =================== Init default language ===================
+    setLanguage('en'); // You can change to 'fr' or 'ar' as default
+    
+  </script>
+</body>
+</html>
+
